@@ -1,0 +1,17 @@
+{
+  "name": "work-proof-manager",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "pg": "^8.11.2"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "setup": "node scripts/setup.js",
+    "setup:reset": "node scripts/setup.js --reset",
+    "test": "node --test"
+  }
+}

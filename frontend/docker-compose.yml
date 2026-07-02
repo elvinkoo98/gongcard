@@ -1,0 +1,24 @@
+services:
+  work-proof:
+    build: .
+    ports:
+      - "4173:4173"
+    environment:
+      NODE_ENV: production
+      PORT: 4173
+      HOST: 0.0.0.0
+      DATA_DIR: /data
+      INCLUDE_DEMO_DATA: "false"
+      TRUST_PROXY: "true"
+      ADMIN_EMAIL: admin@yourcompany.com
+      ADMIN_PASSWORD: change-this-admin-password
+      CEO_EMAIL: ceo@yourcompany.com
+      CEO_PASSWORD: change-this-ceo-password
+      WORKER_EMAIL: worker@yourcompany.com
+      WORKER_PASSWORD: change-this-worker-password
+    volumes:
+      - work-proof-data:/data
+    restart: unless-stopped
+
+volumes:
+  work-proof-data:

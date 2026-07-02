@@ -1,0 +1,114 @@
+{
+  "users": [
+    {
+      "id": "user-admin",
+      "name": "Admin",
+      "email": "admin@workproof.local",
+      "role": "admin",
+      "passwordHash": "085c9cc5c7eb9d82b9dab21210ce04ae:597a2c31ff4d3f67057844c585fde1e13448c43df8004afb8d6909e376fbe669654cde484feb92b13d269f1ee085efe67dd20c7feb1dbcf6fc1650d64aa3c4fb",
+      "active": true,
+      "createdAt": "2026-07-01T13:15:40.667Z"
+    },
+    {
+      "id": "user-ceo",
+      "name": "CEO",
+      "email": "ceo@workproof.local",
+      "role": "ceo",
+      "passwordHash": "e9e4a420e369b930bade1397e0820387:28d61cb2d4e745d6ddd59c13f68108ff0863903da7c2839aab82d55fb3db593289025558f0d4838b2c7d2164a9a78c2587c0d9f9f8832e7d45a2f4fa79dd41e5",
+      "active": true,
+      "createdAt": "2026-07-01T13:15:40.689Z"
+    },
+    {
+      "id": "user-worker",
+      "name": "Worker",
+      "email": "worker@workproof.local",
+      "role": "worker",
+      "passwordHash": "90905b7ff1fd144ef2f316c6265ca1e3:02ebc278ce3adf1176132a37d44170d06dd4fc9009626d66a311ef4108ac769f42329d93dad6a63806a4032d0c8843f928667448258452a63eb4b2c01d64566c",
+      "active": true,
+      "createdAt": "2026-07-01T13:15:40.712Z"
+    },
+    {
+      "id": "user-a905f836-2153-40ef-9881-c95f0bc79ab5",
+      "name": "test",
+      "email": "test@test",
+      "role": "ceo",
+      "passwordHash": "c916c7e42ef2def5507332c4de3b0ea8:8613a14d5ec0f51048eaf06f9a0d7bc93ec3415688f632e07863b3abb8dd4483a8bd7d626e33ed59681ebc9f809b8c27294cb83419139a225952b7d9bde24860",
+      "active": true,
+      "createdAt": "2026-07-01T14:46:48.869Z"
+    }
+  ],
+  "companies": [
+    {
+      "id": "company-1",
+      "name": "Acme Manufacturing",
+      "contact": "Ms. Tan",
+      "projects": [
+        {
+          "id": "project-1",
+          "name": "Factory Network Upgrade",
+          "reference": "ACM-NET-2026"
+        },
+        {
+          "id": "project-2",
+          "name": "Preventive Maintenance",
+          "reference": "ACM-PM"
+        }
+      ]
+    },
+    {
+      "id": "company-2",
+      "name": "Northstar Clinic",
+      "contact": "Mr. Lim",
+      "projects": [
+        {
+          "id": "project-3",
+          "name": "Queue System Support",
+          "reference": "NS-QMS"
+        }
+      ]
+    },
+    {
+      "id": "company-ebcfebf9-25ab-4c83-8552-ad61955e59b6",
+      "name": "Probe Co",
+      "contact": "Test",
+      "projects": [
+        {
+          "id": "project-2390d770-cde0-4f4c-8877-9d7777b25f00",
+          "name": "Field Setup",
+          "reference": "P-1"
+        }
+      ]
+    }
+  ],
+  "records": [
+    {
+      "id": "record-1",
+      "date": "2026-07-01",
+      "companyId": "company-1",
+      "projectId": "project-1",
+      "workType": "Site Visit",
+      "startTime": "09:30",
+      "endTime": "12:15",
+      "tasks": [
+        {
+          "text": "Checked router failover and replaced faulty patch cable",
+          "source": "Manual"
+        },
+        {
+          "text": "Customer requested Wi-Fi coverage test for packing area",
+          "source": "Customer"
+        }
+      ],
+      "notes": "Connection restored. Packing area needs one additional access point.",
+      "rate": 10,
+      "currency": "MYR",
+      "billable": true,
+      "clientName": "Ms. Tan",
+      "signature": "",
+      "createdBy": "user-worker",
+      "createdAt": "2026-07-01T13:15:40.712Z",
+      "updatedAt": "2026-07-01T13:54:22.592Z",
+      "billingReviewed": false
+    }
+  ]
+}

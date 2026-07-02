@@ -1,0 +1,14 @@
+{
+  "name": "work-proof-manager-deploy",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "postinstall": "npm --prefix frontend install --omit=dev",
+    "start": "npm --prefix frontend start",
+    "setup": "npm --prefix frontend run setup",
+    "test": "npm --prefix frontend test"
+  }
+}

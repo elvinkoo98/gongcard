@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login — Work Proof Manager</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="login-page">
+    <section class="login-screen">
+      <form class="login-card" id="loginForm">
+        <div class="brand login-brand">
+          <div class="brand-mark" aria-hidden="true">WP</div>
+          <div>
+            <h1>Work Proof</h1>
+            <p>Production login</p>
+          </div>
+        </div>
+        <label>
+          Email
+          <input id="loginEmail" type="email" autocomplete="username" required />
+        </label>
+        <label>
+          Password
+          <input id="loginPassword" type="password" autocomplete="current-password" required />
+        </label>
+        <p class="login-error" id="loginError"></p>
+        <button class="primary-button" type="submit">Login</button>
+        <div class="demo-accounts is-hidden" id="demoAccounts">
+          <strong>Default accounts</strong>
+          <span>admin@workproof.local / admin123</span>
+          <span>ceo@workproof.local / ceo123</span>
+          <span>worker@workproof.local / worker123</span>
+        </div>
+      </form>
+    </section>
+
+    <script type="module" src="js/login.js"></script>
+  </body>
+</html>

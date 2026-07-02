@@ -1,0 +1,38 @@
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: workproof
+      POSTGRES_PASSWORD: workproofpass
+      POSTGRES_DB: workproof
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U workproof"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  work-proof:
+    build: ./frontend
+    ports:
+      - "4173:4173"
+    environment:
+      NODE_ENV: production
+      PORT: 4173
+      HOST: 0.0.0.0
+      DATA_DIR: /data
+      DATABASE_URL: postgres://workproof:workproofpass@db:5432/workproof
+      DATABASE_SSL: "false"
+      INCLUDE_DEMO_DATA: "false"
+      TRUST_PROXY: "true"
+    volumes:
+      - work-proof-data:/data
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:
+  work-proof-data:

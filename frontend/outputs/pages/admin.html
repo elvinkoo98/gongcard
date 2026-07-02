@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin — Work Proof Manager</title>
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">WP</div>
+          <div>
+            <h1>Work Proof</h1>
+            <p>Admin workspace</p>
+          </div>
+        </div>
+
+        <div class="sidebar-card">
+          <p class="label">Today</p>
+          <strong id="todayLabel">-</strong>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <section class="topbar">
+          <div>
+            <p class="eyebrow">Administration</p>
+            <h2>User Accounts</h2>
+          </div>
+          <div class="actions">
+            <button class="secondary-button logout-button" id="logoutButton" type="button">Logout</button>
+          </div>
+        </section>
+
+        <section class="view active">
+          <div class="split-layout">
+            <form class="panel" id="userForm">
+              <h3>Create Account</h3>
+              <label>
+                Name
+                <input id="newUserName" type="text" required />
+              </label>
+              <label>
+                Email
+                <input id="newUserEmail" type="email" required />
+              </label>
+              <label>
+                Role
+                <select id="newUserRole" required>
+                  <option value="ceo">CEO</option>
+                  <option value="worker">Worker</option>
+                </select>
+              </label>
+              <label>
+                Password
+                <input id="newUserPassword" type="password" minlength="6" required />
+              </label>
+              <button class="primary-button" type="submit">Create Account</button>
+            </form>
+
+            <div class="panel">
+              <div class="panel-heading">
+                <h3>User Accounts</h3>
+                <span class="review-hint">Admin managed</span>
+              </div>
+              <div class="user-list" id="userList"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="../js/admin.js"></script>
+  </body>
+</html>

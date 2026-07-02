@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Worker — Work Proof Manager</title>
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">WP</div>
+          <div>
+            <h1>Work Proof</h1>
+            <p>Worker workspace</p>
+          </div>
+        </div>
+
+        <div class="sidebar-card">
+          <p class="label">Today</p>
+          <strong id="todayLabel">-</strong>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <section class="topbar">
+          <div>
+            <p class="eyebrow">Daily work records</p>
+            <h2>Tasks &amp; Proof</h2>
+          </div>
+          <div class="actions">
+            <button class="icon-button" id="printButton" type="button" title="Print record">Print</button>
+            <button class="primary-button" id="newRecordButton" type="button">New Record</button>
+            <button class="secondary-button logout-button" id="logoutButton" type="button">Logout</button>
+          </div>
+        </section>
+
+        <section class="view active">
+          <div class="page-nav" id="pageNav"></div>
+
+          <div class="section-panel" id="overviewSection">
+            <div class="record-layout">
+            <form class="panel record-form" id="recordForm">
+              <div class="form-grid">
+                <label>
+                  Date
+                  <input id="recordDate" type="date" required />
+                </label>
+                <label>
+                  Company
+                  <select id="companySelect" required></select>
+                </label>
+                <label>
+                  Project
+                  <select id="projectSelect" required></select>
+                </label>
+                <label>
+                  Work Type
+                  <select id="workType">
+                    <option value="Site Visit">Site Visit</option>
+                    <option value="Remote Support">Remote Support</option>
+                    <option value="Installation">Installation</option>
+                    <option value="Maintenance">Maintenance</option>
+                    <option value="Consultation">Consultation</option>
+                  </select>
+                </label>
+                <label>
+                  Start <span class="optional-label">Optional</span>
+                  <input id="startTime" type="time" />
+                </label>
+                <label>
+                  End <span class="optional-label">Optional</span>
+                  <input id="endTime" type="time" />
+                </label>
+              </div>
+
+              <div class="task-entry">
+                <label>
+                  Task
+                  <input id="taskText" type="text" placeholder="Example: Configure user access" />
+                </label>
+                <label>
+                  Source
+                  <select id="taskSource">
+                    <option value="Manual">Manual</option>
+                    <option value="Customer">Customer</option>
+                  </select>
+                </label>
+                <button id="addTaskButton" type="button">Add</button>
+              </div>
+
+              <ul class="task-list" id="taskList"></ul>
+
+              <label>
+                Notes / Proof Details
+                <textarea id="recordNotes" rows="4" placeholder="Parts used, issue solved, next action, reference number"></textarea>
+              </label>
+
+              <div class="notice-box">
+                <strong>Billing is locked for worker accounts.</strong>
+                <span>The CEO sets the rate only after the client has signed this record.</span>
+              </div>
+
+              <div class="signature-box">
+                <div class="signature-header">
+                  <label>
+                    Client Name
+                    <input id="clientName" type="text" placeholder="Approved by" />
+                  </label>
+                  <button id="clearSignatureButton" type="button">Clear Signature</button>
+                </div>
+                <canvas id="signatureCanvas" width="820" height="190" aria-label="Client signature pad"></canvas>
+              </div>
+
+              <div class="form-actions">
+                <button class="secondary-button" id="resetFormButton" type="button">Reset</button>
+                <button class="primary-button" type="submit">Submit Record</button>
+              </div>
+            </form>
+
+            <div class="panel records-panel">
+              <div class="panel-heading">
+                <h3>My Records</h3>
+                <div class="record-filter-controls">
+                  <input id="recordMonthFilter" type="month" aria-label="Filter records by month" />
+                  <select id="recordFilter" aria-label="Filter records">
+                    <option value="all">All</option>
+                    <option value="signed">Signed</option>
+                    <option value="unsigned">Unsigned</option>
+                    <option value="billable">Billable</option>
+                  </select>
+                </div>
+              </div>
+              <div class="record-list" id="recordList"></div>
+            </div>
+            </div>
+          </div>
+
+          <div class="section-panel is-hidden" id="companiesSection">
+            <div class="split-layout">
+              <form class="panel" id="companyForm">
+                <h3>Add Company</h3>
+                <label>
+                  Company Name
+                  <input id="newCompanyName" type="text" required />
+                </label>
+                <label>
+                  Billing Contact
+                  <input id="newCompanyContact" type="text" />
+                </label>
+                <button class="primary-button" type="submit">Add Company</button>
+              </form>
+
+              <div class="panel">
+                <h3>Company Directory</h3>
+                <div class="client-directory" id="clientDirectory"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-panel is-hidden" id="projectsSection">
+            <div class="split-layout">
+              <form class="panel" id="projectForm">
+                <h3>Add Project</h3>
+                <label>
+                  Company from Database
+                  <select id="projectCompanySelect" required></select>
+                </label>
+                <label>
+                  Project Name
+                  <input id="newProjectName" type="text" required />
+                </label>
+                <label>
+                  Reference
+                  <input id="newProjectReference" type="text" />
+                </label>
+                <button class="primary-button" type="submit">Add Project</button>
+              </form>
+
+              <div class="panel">
+                <h3>Project Directory</h3>
+                <div class="client-directory" id="projectDirectory"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <template id="recordCardTemplate">
+      <article class="record-card">
+        <div class="record-card-top">
+          <div>
+            <strong class="record-title"></strong>
+            <span class="record-meta"></span>
+          </div>
+          <span class="status-pill"></span>
+        </div>
+        <p class="record-tasks"></p>
+        <div class="record-card-footer">
+          <span class="record-amount"></span>
+          <div class="record-card-actions">
+            <button class="small-button view-record" type="button">Open</button>
+            <button class="small-button delete-record" type="button">Delete</button>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <script type="module" src="../js/worker.js"></script>
+  </body>
+</html>

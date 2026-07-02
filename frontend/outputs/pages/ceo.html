@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CEO — Work Proof Manager</title>
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">WP</div>
+          <div>
+            <h1>Work Proof</h1>
+            <p>CEO workspace</p>
+          </div>
+        </div>
+
+        <div class="sidebar-card">
+          <p class="label">Today</p>
+          <strong id="todayLabel">-</strong>
+          <span id="billingSummary">0 priced records</span>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <section class="topbar">
+          <div>
+            <p class="eyebrow">Executive review</p>
+            <h2>Monthly Work &amp; Billing</h2>
+          </div>
+          <div class="actions">
+            <button class="secondary-button logout-button" id="logoutButton" type="button">Logout</button>
+          </div>
+        </section>
+
+        <section class="view active" id="dashboardView">
+          <div class="page-nav" id="pageNav"></div>
+
+          <div class="section-panel" id="overviewSection">
+            <div class="dashboard-toolbar">
+            <label>
+              Month
+              <input id="dashboardMonthFilter" type="month" />
+            </label>
+            <button class="secondary-button" id="clearMonthButton" type="button">All Months</button>
+          </div>
+
+          <div class="project-board dashboard-board">
+            <div class="metric-card">
+              <span>Total Records</span>
+              <strong id="dashboardRecordCount">0</strong>
+            </div>
+            <div class="metric-card">
+              <span>Signed</span>
+              <strong id="dashboardSignedCount">0</strong>
+            </div>
+            <div class="metric-card">
+              <span>Need Signature</span>
+              <strong id="dashboardPendingCount">0</strong>
+            </div>
+            <div class="metric-card">
+              <span>CEO Priced</span>
+              <strong id="dashboardPricedCount">0</strong>
+            </div>
+          </div>
+
+            <div class="dashboard-grid">
+              <div class="panel">
+                <div class="panel-heading">
+                  <h3>Monthly Worker Summary</h3>
+                  <span class="review-hint" id="dashboardMonthLabel">All months</span>
+                </div>
+                <div class="summary-bars" id="summaryBars"></div>
+              </div>
+
+              <div class="panel">
+                <div class="panel-heading">
+                  <h3>Completed Tasks</h3>
+                  <span class="review-hint" id="dashboardBillingTotal">MYR 0</span>
+                </div>
+                <div class="dashboard-records" id="dashboardRecords"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-panel is-hidden" id="companiesSection">
+          <div class="split-layout">
+            <form class="panel" id="companyForm">
+              <h3>Add Company</h3>
+              <label>
+                Company Name
+                <input id="newCompanyName" type="text" required />
+              </label>
+              <label>
+                Billing Contact
+                <input id="newCompanyContact" type="text" />
+              </label>
+              <button class="primary-button" type="submit">Add Company</button>
+            </form>
+
+            <div class="panel">
+              <h3>Company Directory</h3>
+              <div class="client-directory" id="clientDirectory"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-panel is-hidden" id="projectsSection">
+          <div class="split-layout">
+            <form class="panel" id="projectForm">
+              <h3>Add Project</h3>
+              <label>
+                Company from Database
+                <select id="projectCompanySelect" required></select>
+              </label>
+              <label>
+                Project Name
+                <input id="newProjectName" type="text" required />
+              </label>
+              <label>
+                Reference
+                <input id="newProjectReference" type="text" />
+              </label>
+              <button class="primary-button" type="submit">Add Project</button>
+            </form>
+
+            <div class="panel">
+              <div class="panel-heading">
+                <h3>Worker Activity by Month</h3>
+                <span class="review-hint">Grouped by worker and project</span>
+              </div>
+              <div class="dashboard-records" id="workerActivityList"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel ceo-panel">
+          <div class="panel-heading">
+            <h3>Billing Review</h3>
+            <span class="review-hint">Only signed records can be priced.</span>
+          </div>
+          <div class="ceo-billing-list" id="ceoBillingList"></div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="../js/ceo.js"></script>
+  </body>
+</html>
